@@ -43,7 +43,7 @@ class ReportGenerator:
         REPORT 1: Room Occupancy by Hotel and Room Type
         Complexity: 5 (3 JOIN + 1 WHERE + 1 GROUP BY)
         """
-        print("REPORT 1: Room Occupancy by Hotel and Room Type (Last 3 Months)")
+        print("REPORT 1: Room Occupancy by Hotel and Room Type")
         print("Complexity: 5")
 
         columns, rows = self.db.call_procedure_with_cursor("get_room_occupancy_report")

@@ -1,6 +1,6 @@
 # Oracle Database Connection Settings
-DB_USER = "your_username"        # Replace with your Oracle username
-DB_PASSWORD = "your_password"    # Replace with your Oracle password
+DB_USER = "filipinezul"          # Replace with your Oracle username
+DB_PASSWORD = "filipasca44"      # Replace with your Oracle password
 DB_HOST = "localhost"            # Oracle server host
 DB_PORT = "1521"                 # Oracle listener port (default: 1521)
 DB_SERVICE = "XEPDB1"            # Oracle service name (for XE: XEPDB1, for others: ORCL, etc.)
