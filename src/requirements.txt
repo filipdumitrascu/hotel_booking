@@ -1,0 +1,12 @@
+# Hotel Booking System - Python Dependencies
+# Install with: pip install -r requirements.txt
+# Compatible with Python 3.8 - 3.12
+
+# Oracle database driver (latest version compatible with Python 3.12)
+oracledb>=2.0.0
+
+# Data manipulation and analysis (latest stable versions)
+pandas>=2.1.0
+
+# Excel export support (optional)
+openpyxl>=3.1.0
