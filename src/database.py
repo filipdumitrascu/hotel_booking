@@ -9,12 +9,12 @@ from config import CONNECTION_STRING, DB_DSN, DB_USER, DB_PASSWORD
 
 class DatabaseConnection:
     """Manages Oracle database connections and procedure calls"""
-    
+
     def __init__(self):
         """Initialize database connection"""
         self.connection = None
         self.cursor = None
-    
+
     def connect(self):
         """Establish connection to Oracle database"""
         try:
@@ -131,11 +131,11 @@ def test_connection():
 
     if db.connect():
         # Test a simple query
-        columns, rows = db.execute_query("SELECT COUNT(*) FROM hotels")
-        
+        _, rows = db.execute_query("SELECT COUNT(*) FROM hotels")
+
         if rows:
             print(f"\nHotels in database: {rows[0][0]}")
-        
+
         db.disconnect()
         return True
     else:

@@ -1,4 +1,4 @@
--- REPORT 1: Room Occupancy by Hotel and Room Type
+-- REPORT 1: Room Occupancy by Hotel and Room Type after date
 -- COMPLEXITY: 5 (3 JOIN + 1 WHERE + 1 GROUP BY)
 CREATE OR REPLACE PROCEDURE get_room_occupancy_report(
     p_cursor OUT SYS_REFCURSOR
@@ -82,7 +82,7 @@ BEGIN
         WHERE p.status = 'Processed' 
           AND r.status IN ('CheckedOut', 'CheckedIn')
         GROUP BY c.client_id, c.first_name, c.last_name, c.email, c.client_type, h.city
-        HAVING COUNT(DISTINCT r.reservation_id) >= 2 AND SUM(p.amount) > 1000
+        HAVING COUNT(DISTINCT r.reservation_id) >= 1 AND SUM(p.amount) > 500
         ORDER BY total_revenue DESC;
 END get_top_clients_report;
 /

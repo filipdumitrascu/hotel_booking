@@ -25,10 +25,12 @@ def print_menu():
     print("4. Generate ALL 3 Reports")
     print("5. Generate ALL 3 Reports + Export to CSV")
     print("6. Generate ALL 3 Reports + Export to Excel")
-    print("-" * 70)
-    print("7. Show Database Configuration")
+    print("7. Generate ALL Reports + Show Charts")
+    print("8. Room Occupancy Chart Only")
+    print("9. Hotel Profitability Chart Only")
+    print("10. Top Clients Chart Only")
+    print("11. Show Database Configuration")
     print("0. Exit")
-    print("-" * 70)
 
 
 def main():
@@ -40,7 +42,7 @@ def main():
         generator = ReportGenerator()
     except Exception as e:
         print(f"\nError: Could not connect to database")
-        print(f"  {e}")
+        print(f"{e}")
         print("\nPlease check your database configuration in config.py")
         return
     
@@ -48,7 +50,7 @@ def main():
         print_menu()
         
         try:
-            choice = input("\nEnter your choice (0-7): ").strip()
+            choice = input("\nEnter your choice (0-11): ").strip()
             
             if choice == "0":
                 print("\nExiting application...")
@@ -99,18 +101,51 @@ def main():
                     print("Install with: pip install openpyxl")
             
             elif choice == "7":
+                print("Generating all reports with visualization")
+                
+                df1 = generator.generate_room_occupancy_report()
+                if df1 is not None:
+                    generator.visualize_room_occupancy(df1)
+                
+                df2 = generator.generate_hotel_profitability_report()
+                if df2 is not None:
+                    generator.visualize_hotel_profitability(df2)
+                
+                df3 = generator.generate_top_clients_report()
+                if df3 is not None:
+                    generator.visualize_top_clients(df3)
+
+                print("\nAll reports and charts generated successfully!")
+
+            elif choice == "8":
+                df = generator.generate_room_occupancy_report()
+                if df is not None:
+                    generator.visualize_room_occupancy(df)
+
+            elif choice == "9":
+                df = generator.generate_hotel_profitability_report()
+                if df is not None:
+                    generator.visualize_hotel_profitability(df)
+
+            elif choice == "10":
+                df = generator.generate_top_clients_report()
+                if df is not None:
+                    generator.visualize_top_clients(df)
+
+            elif choice == "11":
                 print_config()
-            
+
             else:
-                print("\nInvalid choice. Please enter a number between 0 and 7.")
-            
+                print("\nInvalid choice. Please enter a number between 0 and 11.")
+
             # Wait for user to continue
             if choice != "0":
                 input("\nPress Enter to continue...")
-        
+
         except KeyboardInterrupt:
             print("\n\nExiting application...")
             break
+
         except Exception as e:
             print(f"\nAn error occurred: {e}")
             input("\nPress Enter to continue...")

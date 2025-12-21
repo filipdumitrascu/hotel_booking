@@ -150,7 +150,7 @@ INSERT INTO rooms (hotel_id, room_type_id, room_number, floor, status) VALUES
 COMMIT;
 
 
--- 4. POPULATE CLIENTS (50 clients - realistic mix)
+-- 4. POPULATE CLIENTS (50 clients)
 -- VIP Clients (15 clients - high value, repeat customers)
 INSERT INTO clients (first_name, last_name, email, phone, client_type, registration_date) VALUES
 ('Alexander', 'Sterling', 'alex.sterling@email.com', '0722111001', 'VIP', DATE '2023-01-15');
