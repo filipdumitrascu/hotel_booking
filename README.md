@@ -1,7 +1,5 @@
 # Hotel Booking Management System
-**Database Project - 2025/2026**
-
-**Contributor:** Dumitrascu Filip-Teodor 343C3
+**Contributor:** Dumitrascu Filip-Teodor
 
 ---
 
